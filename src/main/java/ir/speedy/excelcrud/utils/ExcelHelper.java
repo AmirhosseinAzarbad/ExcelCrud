@@ -71,6 +71,9 @@ public class ExcelHelper {
         try (FileInputStream fileIn = new FileInputStream(filePath);
              Workbook workbook = new XSSFWorkbook(fileIn)) {
             Sheet sheet = workbook.getSheet(SHEET_NAME);
+            if (sheet == null|| sheet.getLastRowNum()==0 ) {
+                return userList;
+            }
 
             Iterator<Row> rows = sheet.iterator();
             rows.next();

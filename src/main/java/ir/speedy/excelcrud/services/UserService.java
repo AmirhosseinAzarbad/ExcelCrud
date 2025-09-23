@@ -63,4 +63,8 @@ public class UserService {
         userRepository.deleteById(id);
         excelHelper.deleteExcelRow(FILE_PATH, id);
     }
+
+    public User getUserById(String id) {
+        return userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found"));
+    }
 }

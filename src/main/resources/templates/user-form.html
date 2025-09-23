@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>user form</title>
+</head>
+<body>
+<h2>user form</h2>
+<form th:action="@{${action}}" th:object="${user}" method="post">
+
+    ID number : <input type="text" th:field="*{id}" required pattern="\d{10}" /><br/><br/>
+    firstName : <input type="text" th:field="*{name}" required /><br/><br/>
+    lastName : <input type="text" th:field="*{lastName}" required /><br/><br/>
+    birthDate : <input type="text" th:field="*{birthDate}" required /><br/><br/>
+
+    <input type="submit" value="save"/>
+</form>
+</body>
+</html>

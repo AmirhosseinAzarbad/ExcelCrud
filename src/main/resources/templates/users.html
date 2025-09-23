@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title> users list </title>
+</head>
+<body>
+<h2> users list </h2>
+<a th:href="@{/users/v1/new}"> new user ➕</a>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>name</th>
+        <th>lastName</th>
+        <th>birthDate</th>
+        <th>operation</th>
+    </tr>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.name}"></td>
+        <td th:text="${u.lastName}"></td>
+        <td th:text="${u.birthDate}"></td>
+        <td>
+            <a th:href="@{/users/v1/edit/{id}(id=${u.id})}">✏️ edit</a> |
+            <a th:href="@{/users/v1/delete/{id}(id=${u.id})}">🗑️ remove</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
